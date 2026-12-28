@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePlus Hospital | Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+  <div class="max-w-4xl w-full bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    
+    <!-- Left Branding Panel -->
+    <div class="bg-teal-700 text-white p-8 flex flex-col justify-between hidden md:flex">
+      <div>
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-10 h-10 rounded-xl bg-white text-teal-700 flex items-center justify-center font-bold text-xl">
+            +
+          </div>
+          <div>
+            <h1 class="font-bold text-lg leading-tight">CarePlus Hospital</h1>
+            <p class="text-xs text-teal-100">Multispeciality Care Portal</p>
+          </div>
+        </div>
+        <h2 class="text-2xl font-bold leading-snug mb-4">Your Health, Just One Click Away.</h2>
+        <p class="text-sm text-teal-100 leading-relaxed">
+          Book appointments with top specialists, view your past bookings, and download confirmation slips anytime.
+        </p>
+      </div>
+      <div class="text-xs text-teal-200 border-t border-teal-600 pt-4">
+        <p>24/7 Emergency Helpline</p>
+        <p class="text-sm font-semibold text-white mt-0.5">+91 98765 43210</p>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="p-8 sm:p-10">
+      <!-- Mobile Brand Header -->
+      <div class="flex items-center gap-2 mb-6 md:hidden">
+        <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold text-lg">+</div>
+        <h1 class="font-bold text-slate-900">CarePlus Hospital</h1>
+      </div>
+
+      <!-- Mode Switcher (Login / Register) -->
+      <div class="flex border-b border-slate-200 mb-6">
+        <button id="tabLogin" onclick="switchMode('login')"
+          class="flex-1 pb-3 text-sm font-semibold border-b-2 border-teal-600 text-teal-700 cursor-pointer">
+          Sign In
+        </button>
+        <button id="tabRegister" onclick="switchMode('register')"
+          class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Error / Success Alert -->
+      <div id="alertBox" class="hidden mb-4 px-4 py-2.5 rounded-lg text-sm font-medium"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mobile Number or Email</label>
+          <input type="text" id="loginId" required placeholder="e.g., 9876543210 or email@gmail.com"
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" required placeholder="Enter your password"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm pr-14">
+            <button type="button" onclick="togglePass('loginPassword', this)"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-teal-600 hover:text-teal-800 cursor-pointer">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+            <input type="checkbox" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500">
+            Remember me
+          </label>
+          <a href="#" onclick="alert('Demo: Please create a new account if you forgot your password.'); return false;"
+            class="text-teal-600 hover:underline font-medium">Forgot Password?</a>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition cursor-pointer mt-2">
+          Login to Portal
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="regName" required placeholder="e.g., Arun Kumar"
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mobile Number (+91)</label>
+          <input type="tel" id="regPhone" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210"
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="regPassword" required minlength="6" placeholder="Minimum 6 characters"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm pr-14">
+            <button type="button" onclick="togglePass('regPassword', this)"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-teal-600 hover:text-teal-800 cursor-pointer">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition cursor-pointer mt-2">
+          Create Account
+        </button>
+      </form>
+
+      <!-- Demo Note -->
+      <p class="text-xs text-slate-400 text-center mt-6">
+        Demo Admin: <span class="font-mono text-slate-600">admin</span> / <span class="font-mono text-slate-600">admin123</span>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const alertBox = document.getElementById("alertBox");
+
+    function showAlert(msg, type = "error") {
+      alertBox.textContent = msg;
+      alertBox.className = "mb-4 px-4 py-2.5 rounded-lg text-sm font-medium " +
+        (type === "success" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-rose-50 text-rose-700 border border-rose-200");
+      alertBox.classList.remove("hidden");
+    }
+
+    function switchMode(mode) {
+      alertBox.classList.add("hidden");
+      if (mode === "login") {
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+        tabLogin.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-teal-600 text-teal-700 cursor-pointer";
+        tabRegister.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer";
+      } else {
+        loginForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+        tabRegister.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-teal-600 text-teal-700 cursor-pointer";
+        tabLogin.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer";
+      }
+    }
+
+    function togglePass(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        input.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+
+    // Handle Registration
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      const users = JSON.parse(localStorage.getItem("hospitalUsers") || "[]");
+      if (users.some(u => u.phone === phone)) {
+        showAlert("This mobile number is already registered. Please sign in.");
+        return;
+      }
+
+      users.push({ name, phone, password });
+      localStorage.setItem("hospitalUsers", JSON.stringify(users));
+      showAlert("Account created! You can now sign in.", "success");
+      registerForm.reset();
+      setTimeout(() => switchMode("login"), 1200);
+    });
+
+    // Handle Login
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("loginId").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      // Demo Admin Login
+      if (id === "admin" && password === "admin123") {
+        localStorage.setItem("currentUser", JSON.stringify({ name: "Admin", role: "admin" }));
+        showAlert("Admin login successful! Redirecting...", "success");
+        setTimeout(() => { window.location.href = "index.html"; }, 900);
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("hospitalUsers") || "[]");
+      const user = users.find(u => u.phone === id && u.password === password);
+
+      if (user) {
+        localStorage.setItem("currentUser", JSON.stringify({ name: user.name, phone: user.phone, role: "patient" }));
+        showAlert(`Welcome back, ${user.name}! Redirecting...`, "success");
+        setTimeout(() => { window.location.href = "index.html"; }, 900);
+      } else {
+        showAlert("Invalid mobile number or password.");
+      }
+    });
+  </script>
+</body>
+</html>
